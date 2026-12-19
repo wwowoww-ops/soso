@@ -1,10 +1,19 @@
 const fs=require("fs");const path=require("path");
 var t0=Date.now();
 var ck
-try{ck=JSON.parse(process.env.COOKIES||"")}catch(e){console.log("متغير COOKIES ماهوش JSON صحيح");process.exit(1)}
+if(process.env.COOKIES&&process.env.COOKIES.trim()){
+try{ck=JSON.parse(process.env.COOKIES)}catch(e){console.log("متغير COOKIES ماهوش JSON صحيح");process.exit(1)}
+}else{
+var raw=""
+try{raw=fs.readFileSync(path.join(__dirname,"cookies.json"),"utf8")}catch(e){raw=""}
+try{ck=JSON.parse(raw)}catch(e){
+if(raw.trim()){console.log("متغير COOKIES ماهوش JSON صحيح");process.exit(1)}
+ck=[]
+}
+}
 if(!Array.isArray(ck)||!ck.length){console.log("حط الكوكيز في متغير COOKIES يا خويا");process.exit(1)}
 
-var fca = require("@dongdev/fca-unofficial");
+var fca = require("fca-unofficial");
 var login = typeof fca === "function" ? fca : (fca.login || fca.default);
 
 login({appState:ck},function(err,api){
