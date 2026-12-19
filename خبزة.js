@@ -54,9 +54,26 @@ async function handle(api, event) {
     if (event.type === "event") return handleEvent(api, event);
 }
 
-// تحميل مكتبة الدخول: تدعم الحالتين (دالة مباشرة، أو { login })
+// تحميل مكتبة الدخول. إذا لم تكن مثبَّتة، يثبّتها البوت نفسه تلقائيًا (npm install)
+// حتى لا تحتاج تنفّذ أي أمر يدويًا.
 function loadLogin() {
-    const m = require("@dongdev/fca-unofficial");
+    const LIB = "@dongdev/fca-unofficial";
+
+    let m;
+    try {
+        m = require(LIB);
+    } catch (e) {
+        console.log("📦 المكتبة غير مثبَّتة، جارٍ تثبيتها تلقائيًا (قد يأخذ دقيقة)...");
+
+        const { execSync } = require("child_process");
+        execSync("npm install " + LIB + " --no-save --no-audit --no-fund", {
+            cwd: __dirname,
+            stdio: "inherit"
+        });
+
+        m = require(LIB);
+    }
+
     const fn = typeof m === "function" ? m : (m.login || m.default);
 
     if (typeof fn !== "function") {
