@@ -6,8 +6,14 @@ if(!ck||!ck.length){console.log("حط الكوكيز في برتقال.json يا
 
 var fca
 try{fca=require("@dongdev/fca-unofficial")}catch(e){
-require("child_process").execSync("npm install @dongdev/fca-unofficial --no-save --no-audit --no-fund",{cwd:__dirname,stdio:"inherit"})
-fca=require("@dongdev/fca-unofficial")
+try{
+require("child_process").execSync('npm install @dongdev/fca-unofficial --no-save --no-audit --no-fund --prefix "'+__dirname+'"',{stdio:"inherit"})
+}catch(e2){}
+try{fca=require("@dongdev/fca-unofficial")}catch(e3){
+console.log("ما قدرتش نثبت المكتبة لحالي، جرب يدوي:")
+console.log('cd "'+__dirname+'" && npm install @dongdev/fca-unofficial')
+process.exit(1)
+}
 }
 var login=typeof fca=="function"?fca:(fca.login||fca.default)
 
