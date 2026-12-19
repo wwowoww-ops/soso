@@ -6,11 +6,16 @@ if(!ck||!ck.length){console.log("حط الكوكيز في برتقال.json يا
 
 var fca
 try{fca=require("@dongdev/fca-unofficial")}catch(e){
+console.log("أول محاولة فشلت:",e&&e.message)
 try{
 require("child_process").execSync('npm install @dongdev/fca-unofficial --no-save --no-audit --no-fund --prefix "'+__dirname+'"',{stdio:"inherit"})
-}catch(e2){}
+}catch(e2){
+console.log("فشل تنفيذ npm install:",e2&&e2.message)
+}
 try{fca=require("@dongdev/fca-unofficial")}catch(e3){
-console.log("ما قدرتش نثبت المكتبة لحالي، جرب يدوي:")
+console.log("ما قدرتش نثبت المكتبة لحالي، الخطأ الحقيقي:")
+console.log(e3&&e3.stack||e3)
+console.log("جرب يدوي:")
 console.log('cd "'+__dirname+'" && npm install @dongdev/fca-unofficial')
 process.exit(1)
 }
