@@ -1,29 +1,57 @@
-// خبزة.js — نقطة الدخول: تسجيل الدخول بالكوكيز (appstate) والاستماع للأحداث
+// خبزة.js — كل كود البوت: تسجيل الدخول، الاستماع، أمر "ابتايم"، وتغيير الكنية عند الدخول لمجموعة جديدة
 "use strict";
 
-const fs = require("fs");
-const path = require("path");
-const برتقال = require("./برتقال");
-
+const NICKNAME = "سوسو 🐣";
 const START_AT = Date.now();
-const APPSTATE_FILE = path.join(__dirname, "appstate.json");
 
-// يقرأ appstate إما من متغيّر بيئة APPSTATE أو من ملف appstate.json بجانب هذا الملف.
-function readAppState() {
-    if (process.env.APPSTATE) {
-        try {
-            return JSON.parse(process.env.APPSTATE);
-        } catch (e) {
-            console.error("❌ متغيّر APPSTATE موجود لكن غير مفهوم (ليس JSON صحيحًا).");
-        }
-    }
+const appState = require("./برتقال");
 
-    try {
-        return JSON.parse(fs.readFileSync(APPSTATE_FILE, "utf8"));
-    } catch (e) {
-        console.error("❌ لا يوجد appstate.json بجانب الملف ولا متغيّر بيئة APPSTATE.");
-        process.exit(1);
-    }
+// يحوّل الفرق بين وقتين (مللي ثانية) لنص مقروء "Xي Xس Xد Xث"
+function formatUptime(ms) {
+    let s = Math.floor(ms / 1000);
+
+    const days = Math.floor(s / 86400); s -= days * 86400;
+    const hours = Math.floor(s / 3600); s -= hours * 3600;
+    const mins = Math.floor(s / 60); s -= mins * 60;
+    const secs = s;
+
+    const parts = [];
+    if (days) parts.push(days + "ي");
+    if (hours || days) parts.push(hours + "س");
+    if (mins || hours || days) parts.push(mins + "د");
+    parts.push(secs + "ث");
+
+    return parts.join(" ");
+}
+
+// أمر "ابتايم": يرد بمدة تشغيل البوت منذ آخر تشغيل
+async function handleMessage(api, event) {
+    const text = (event.body || "").trim();
+
+    if (text !== "ابتايم") return;
+
+    const up = formatUptime(Date.now() - START_AT);
+    await api.sendMessage("⏱️ مدة التشغيل: " + up, event.threadID);
+}
+
+// عند دخول البوت نفسه لمجموعة جديدة (أضافه شخص ما)، يغيّر كنيته تلقائيًا
+async function handleEvent(api, event) {
+    if (event.logMessageType !== "log:subscribe") return;
+
+    const me = String(api.getCurrentUserID());
+    const added = (event.logMessageData && event.logMessageData.addedParticipants) || [];
+    const iWasAdded = added.some(p => String(p.userFbId) === me);
+
+    if (!iWasAdded) return;
+
+    api.changeNickname(NICKNAME, event.threadID, me, err => {
+        if (err) console.error("❌ فشل تغيير الكنية عند الدخول:", err);
+    });
+}
+
+async function handle(api, event) {
+    if (event.type === "message") return handleMessage(api, event);
+    if (event.type === "event") return handleEvent(api, event);
 }
 
 // تحميل مكتبة الدخول: تدعم الحالتين (دالة مباشرة، أو { login })
@@ -38,9 +66,14 @@ function loadLogin() {
     return fn;
 }
 
+if (!Array.isArray(appState) || !appState.length) {
+    console.error("❌ برتقال.js فارغ. الصق مصفوفة الكوكيز فيه قبل التشغيل.");
+    process.exit(1);
+}
+
 const login = loadLogin();
 
-login({ appState: readAppState() }, (err, api) => {
+login({ appState }, (err, api) => {
     if (err) {
         console.error("❌ فشل تسجيل الدخول:", err);
         return process.exit(1);
@@ -56,7 +89,7 @@ login({ appState: readAppState() }, (err, api) => {
             return;
         }
 
-        برتقال.handle(api, event, START_AT).catch(e => {
+        handle(api, event).catch(e => {
             console.error("❌ خطأ أثناء معالجة حدث:", e);
         });
     });
