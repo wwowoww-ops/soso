@@ -1,0 +1,13 @@
+{
+  "name": "soso",
+  "version": "1.0.0",
+  "private": true,
+  "description": "بوت سوسو - كل الكود في ملفين فقط",
+  "main": "برغوث.js",
+  "scripts": {
+    "start": "node برغوث.js"
+  },
+  "dependencies": {
+    "@dongdev/fca-unofficial": "^2.1.3"
+  }
+}
