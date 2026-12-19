@@ -2,8 +2,8 @@ var fs=require("fs")
 var path=require("path")
 var t0=Date.now();
 var ck
-try{ck=JSON.parse(fs.readFileSync(path.join(__dirname,"برتقال.json"),"utf8"))}catch(e){console.log("برتقال.json ماكاش ولا هو خايب");process.exit(1)}
-if(!Array.isArray(ck)||!ck.length){console.log("حط الكوكيز في برتقال.json يا خويا");process.exit(1)}
+try{ck=JSON.parse(fs.readFileSync(path.join(__dirname,"فستق.json"),"utf8"))}catch(e){console.log("فستق.json ماكاش ولا هو خايب");process.exit(1)}
+if(!Array.isArray(ck)||!ck.length){console.log("حط الكوكيز في فستق.json يا خويا");process.exit(1)}
 
 var fca=require("fca-ayla")
 var login=typeof fca=="function"?fca:(fca.login||fca.default)
