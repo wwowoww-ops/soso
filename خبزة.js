@@ -1,7 +1,6 @@
-const fs=require("fs");const path=require("path");
 var t0=Date.now();
 var ck
-try{ck=JSON.parse(fs.readFileSync(path.join(__dirname,"برتقال.json"),"utf8"))}catch(e){console.log("ماكاين برتقال.json ولا هو خايب");process.exit(1)}
+try{ck=JSON.parse(process.env.COOKIES||"")}catch(e){console.log("COOKIES ماشي صالح أو ناقص في Railway variables");process.exit(1)}
 if(!ck||!ck.length){console.log("حط الكوكيز في برتقال.json يا خويا");process.exit(1)}
 
 var fca
