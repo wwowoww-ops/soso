@@ -1,10 +1,15 @@
 // خبزة.js — كل كود البوت: تسجيل الدخول، الاستماع، أمر "ابتايم"، وتغيير الكنية عند الدخول لمجموعة جديدة
 "use strict";
 
+const fs = require("fs");
+const path = require("path");
+
 const NICKNAME = "سوسو 🐣";
 const START_AT = Date.now();
 
-const appState = require("./برتقال");
+const appState = JSON.parse(
+    fs.readFileSync(path.join(__dirname, "برتقال.json"), "utf8")
+);
 
 // يحوّل الفرق بين وقتين (مللي ثانية) لنص مقروء "Xي Xس Xد Xث"
 function formatUptime(ms) {
@@ -84,7 +89,7 @@ function loadLogin() {
 }
 
 if (!Array.isArray(appState) || !appState.length) {
-    console.error("❌ برتقال.js فارغ. الصق مصفوفة الكوكيز فيه قبل التشغيل.");
+    console.error("❌ برتقال.json فارغ. الصق مصفوفة الكوكيز (appstate) فيه قبل التشغيل.");
     process.exit(1);
 }
 
