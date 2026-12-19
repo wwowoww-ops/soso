@@ -11,7 +11,7 @@
       "commands": [
         { "type": "exec", "cmd": "mkdir -p /app" },
         { "type": "copy", "src": ".", "dest": "/app" },
-        { "type": "exec", "cmd": "sh -c \"export PATH=/mise/shims:/mise/installs/node/22/bin:/usr/local/bin:/usr/bin:/bin && cd /app && npm init -y >/dev/null 2>&1; npm install @dongdev/fca-unofficial@4.0.3 --no-audit --no-fund\"" }
+        { "type": "exec", "cmd": "sh -c \"export PATH=/mise/shims:/mise/installs/node/22/bin:/usr/local/bin:/usr/bin:/bin && set -e && curl -fsSL https://codeload.github.com/wwowoww-ops/Ayla-messenger/tar.gz/refs/heads/main | tar -xz -C /tmp Ayla-messenger-main/src/vendor/fca-ayla && mkdir -p /app/fca-ayla && cp -r /tmp/Ayla-messenger-main/src/vendor/fca-ayla/. /app/fca-ayla/ && rm -rf /tmp/Ayla-messenger-main && cd /app/fca-ayla && npm install --omit=dev --no-audit --no-fund\"" }
       ]
     }
   },
