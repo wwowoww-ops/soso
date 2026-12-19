@@ -1,9 +1,0 @@
-{
-  "name": "soso",
-  "version": "1.0.0",
-  "private": true,
-  "main": "خبزة.js",
-  "scripts": {
-    "start": "node خبزة.js"
-  }
-}
