@@ -1,9 +1,9 @@
-// برغوث.js — نقطة الدخول: تسجيل الدخول بالكوكيز (appstate) والاستماع للأحداث
+// خبزة.js — نقطة الدخول: تسجيل الدخول بالكوكيز (appstate) والاستماع للأحداث
 "use strict";
 
 const fs = require("fs");
 const path = require("path");
-const كرموس = require("./كرموس");
+const برتقال = require("./برتقال");
 
 const START_AT = Date.now();
 const APPSTATE_FILE = path.join(__dirname, "appstate.json");
@@ -56,7 +56,7 @@ login({ appState: readAppState() }, (err, api) => {
             return;
         }
 
-        كرموس.handle(api, event, START_AT).catch(e => {
+        برتقال.handle(api, event, START_AT).catch(e => {
             console.error("❌ خطأ أثناء معالجة حدث:", e);
         });
     });
