@@ -16,7 +16,8 @@
   },
   "deploy": {
     "inputs": [
-      { "step": "build" }
+      { "step": "packages:mise", "include": ["/mise/shims", "/mise/installs"] },
+      { "step": "build", "include": ["/app"] }
     ],
     "startCommand": "cd /app && node خبزة.js"
   }
