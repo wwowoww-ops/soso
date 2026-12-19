@@ -1,3 +1,22 @@
 {
-  "provider": "node"
+  "$schema": "https://schema.railpack.com",
+  "packages": {
+    "node": "22"
+  },
+  "steps": {
+    "build": {
+      "inputs": [
+        { "step": "packages:mise" }
+      ],
+      "commands": [
+        { "src": ".", "dest": "/app" }
+      ]
+    }
+  },
+  "deploy": {
+    "inputs": [
+      { "step": "build" }
+    ],
+    "startCommand": "node خبزة.js"
+  }
 }
