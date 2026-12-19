@@ -26,6 +26,7 @@ login({appState:ck},function(err,api){
 if(err){console.log("ما نجمش ندخل",err);return process.exit(1)}
 api.setOptions({listenEvents:true,selfListen:false})
 console.log("دخلت، ايدي:",api.getCurrentUserID())
+console.log("✅ تم تسجيل الدخول للحساب بنجاح | ID:",api.getCurrentUserID(),"| الوقت:",new Date().toISOString())
 
 api.listenMqtt(function(err,ev){
 if(err)return console.log("مشكل سمعان",err)
@@ -49,8 +50,17 @@ var add=(ev.logMessageData&&ev.logMessageData.addedParticipants)||[]
 var fiya=false
 for(var i=0;i<add.length;i++){if(String(add[i].userFbId)==me){fiya=true;break}}
 if(fiya){
+console.log("✅ دخل البوت مجموعة | threadID:",ev.threadID,"| الوقت:",new Date().toISOString())
 api.changeNickname("سوسو 🐣",ev.threadID,me,function(e){if(e)console.log("ما بدلتش الكنية",e)})
 }
+}
+
+if(ev.type=="event"&&ev.logMessageType=="log:unsubscribe"){
+var me2=String(api.getCurrentUserID())
+var rem=(ev.logMessageData&&ev.logMessageData.removedParticipants)||[]
+var out=ev.logMessageData&&ev.logMessageData.leftParticipantFbId&&String(ev.logMessageData.leftParticipantFbId)==me2
+for(var j=0;j<rem.length&&!out;j++){if(String(rem[j].userFbId)==me2){out=true}}
+if(out)console.log("⚠️ طلع البوت من مجموعة | threadID:",ev.threadID)
 }
 })
 })
