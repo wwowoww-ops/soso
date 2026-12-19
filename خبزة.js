@@ -5,24 +5,7 @@ try{ck=JSON.parse(process.env.COOKIES||"")}catch(e){console.log("متغير COOK
 if(!Array.isArray(ck)||!ck.length){console.log("حط الكوكيز في متغير COOKIES يا خويا");process.exit(1)}
 
 var fca = require("@dongdev/fca-unofficial");
-var login = typeof fca === "function"
-    ? fca
-    : (fca.login || fca.default);}catch(e){
-console.log("أول محاولة فشلت:",e&&e.message)
-try{
-require("child_process").execSync('npm install --omit=dev --no-audit --no-fund --prefix "/app/fca-ayla"',{stdio:"inherit"})
-}catch(e2){
-console.log("فشل تنفيذ npm install لمكتبة fca-ayla:",e2&&e2.message)
-}
-try{fca=require("/app/fca-ayla")}catch(e3){
-console.log("ما قدرتش نحمل مكتبة fca-ayla لحالي، الخطأ الحقيقي:")
-console.log(e3&&e3.stack||e3)
-console.log("جرب يدوي:")
-console.log('cd /app/fca-ayla && npm install --omit=dev')
-process.exit(1)
-}
-}
-var login=typeof fca=="function"?fca:(fca.login||fca.default)
+var login = typeof fca === "function" ? fca : (fca.login || fca.default);
 
 login({appState:ck},function(err,api){
 if(err){console.log("ما نجمش ندخل",err);return process.exit(1)}
