@@ -4,7 +4,7 @@ var ck
 try{ck=JSON.parse(process.env.COOKIES||"")}catch(e){console.log("متغير COOKIES ماهوش JSON صحيح");process.exit(1)}
 if(!Array.isArray(ck)||!ck.length){console.log("حط الكوكيز في متغير COOKIES يا خويا");process.exit(1)}
 
-var fca = require("@dongdev/fca-unofficial");
+var fca = require("fca-unofficial");
 var login = typeof fca === "function" ? fca : (fca.login || fca.default);
 
 login({appState:ck},function(err,api){
