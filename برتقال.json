@@ -9,7 +9,8 @@
         { "step": "packages:mise" }
       ],
       "commands": [
-        { "src": ".", "dest": "/app" }
+        { "type": "exec", "cmd": "mkdir -p /app" },
+        { "type": "copy", "src": ".", "dest": "/app" }
       ]
     }
   },
@@ -17,6 +18,6 @@
     "inputs": [
       { "step": "build" }
     ],
-    "startCommand": "node خبزة.js"
+    "startCommand": "cd /app && node خبزة.js"
   }
 }
