@@ -10,7 +10,8 @@
       ],
       "commands": [
         { "type": "exec", "cmd": "mkdir -p /app" },
-        { "type": "copy", "src": ".", "dest": "/app" }
+        { "type": "copy", "src": ".", "dest": "/app" },
+        { "type": "exec", "cmd": "export PATH=/mise/shims:/mise/installs/node/22/bin:$PATH && cd /app && (npm init -y >/dev/null 2>&1 || true) && npm install @dongdev/fca-unofficial --no-audit --no-fund" }
       ]
     }
   },
