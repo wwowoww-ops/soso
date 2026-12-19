@@ -4,8 +4,10 @@ var ck
 try{ck=JSON.parse(process.env.COOKIES||"")}catch(e){console.log("متغير COOKIES ماهوش JSON صحيح");process.exit(1)}
 if(!Array.isArray(ck)||!ck.length){console.log("حط الكوكيز في متغير COOKIES يا خويا");process.exit(1)}
 
-var fca
-try{fca=require("/app/fca-ayla")}catch(e){
+var fca = require("@dongdev/fca-unofficial");
+var login = typeof fca === "function"
+    ? fca
+    : (fca.login || fca.default);}catch(e){
 console.log("أول محاولة فشلت:",e&&e.message)
 try{
 require("child_process").execSync('npm install --omit=dev --no-audit --no-fund --prefix "/app/fca-ayla"',{stdio:"inherit"})
